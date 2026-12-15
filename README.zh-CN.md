@@ -19,6 +19,13 @@ brew install --cask alliottech/tap/apaste
 xattr -dr com.apple.quarantine /Applications/aPaste.app
 ```
 
+后续升级：
+
+```bash
+brew upgrade --cask alliottech/tap/apaste
+xattr -dr com.apple.quarantine /Applications/aPaste.app
+```
+
 | 深色模式 | 浅色模式 |
 |:---:|:---:|
 | ![aPaste 深色模式界面](screenshot/liquid-dark_framed.png) | ![aPaste 浅色模式界面](screenshot/liquid-light_framed.png) |
@@ -106,6 +113,13 @@ brew install --cask alliottech/tap/apaste
 xattr -dr com.apple.quarantine /Applications/aPaste.app
 ```
 
+后续升级：
+
+```bash
+brew upgrade --cask alliottech/tap/apaste
+xattr -dr com.apple.quarantine /Applications/aPaste.app
+```
+
 ### 手动安装
 
 每个版本都会发布**两个独立的单架构 DMG**：`aPaste-v<版本号>-arm64.dmg` 对应 Apple Silicon，`aPaste-v<版本号>-x86_64.dmg` 对应 Intel。项目不提供通用（universal）二进制，因此请下载与自己芯片匹配的那一个。查看方法：点击左上角苹果菜单 →「关于本机」，查看芯片或处理器信息。
@@ -123,6 +137,8 @@ aPaste 采用 ad-hoc 签名，并且没有经过 Apple 公证（notarization）�
 ### 辅助功能权限
 
 向当前最前台应用粘贴时，aPaste 通过 CGEvent 模拟 ⌘V，而 macOS 只允许受信任的应用这样做。请在「系统设置 → 隐私与安全性 → 辅助功能」中授予权限。全局快捷键不需要该权限，只有粘贴回前台应用这一步需要。
+
+> **提示：** 由于发布版本采用 ad-hoc 签名（无 Apple 开发者账号），升级后如果出现开关看似仍开启但无法自动粘贴的情况，请在「系统设置 → 隐私与安全性 → 辅助功能」中移除并重新添加 **aPaste**。
 
 ## 系统要求
 

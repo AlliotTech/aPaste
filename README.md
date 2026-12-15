@@ -19,6 +19,13 @@ brew install --cask alliottech/tap/apaste
 xattr -dr com.apple.quarantine /Applications/aPaste.app
 ```
 
+To update later:
+
+```bash
+brew upgrade --cask alliottech/tap/apaste
+xattr -dr com.apple.quarantine /Applications/aPaste.app
+```
+
 | Dark | Light |
 |:---:|:---:|
 | ![aPaste framed screenshot in dark mode](screenshot/liquid-dark_framed.png) | ![aPaste framed screenshot in light mode](screenshot/liquid-light_framed.png) |
@@ -106,6 +113,13 @@ brew install --cask alliottech/tap/apaste
 xattr -dr com.apple.quarantine /Applications/aPaste.app
 ```
 
+To update later:
+
+```bash
+brew upgrade --cask alliottech/tap/apaste
+xattr -dr com.apple.quarantine /Applications/aPaste.app
+```
+
 ### Manual
 
 Each release ships **two separate single-architecture DMGs** — `aPaste-v<version>-arm64.dmg` for Apple Silicon and `aPaste-v<version>-x86_64.dmg` for Intel. There is no universal binary, so download the one that matches your chip. To check, open the Apple menu → About This Mac and look at the chip or processor line.
@@ -123,6 +137,8 @@ aPaste is ad-hoc signed and not notarized by Apple. Gatekeeper therefore refuses
 ### Accessibility permission
 
 Pasting into the frontmost app works by simulating ⌘V with a synthetic CGEvent, which macOS only allows for trusted apps. Grant it under System Settings → Privacy & Security → Accessibility. Global shortcuts work without this permission; only paste-back needs it.
+
+> **Note:** Because releases are ad-hoc signed without an Apple Developer ID, macOS may require removing and re-adding **aPaste** in System Settings → Privacy & Security → Accessibility after an upgrade if the toggle appears on but auto-paste stops working.
 
 ## Requirements
 
